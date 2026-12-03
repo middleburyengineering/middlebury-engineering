@@ -155,8 +155,8 @@ strong { font-weight: 600; }
 /* heroes without a photo: solid navy */
 .page-hero:not([style*="background-image"])::before { background: var(--ink); }
 .hero {
-  /* fill the first screen minus the header (74px) and the tool strip (~64px), so the strip shows on load */
-  min-height: calc(100vh - 138px); min-height: calc(100svh - 138px);
+  /* fill the first screen below the header (74px) */
+  min-height: calc(100vh - 74px); min-height: calc(100svh - 74px);
   display: flex; align-items: center;
 }
 .hero .container { padding-top: 56px; padding-bottom: 56px; width: 100%; }
