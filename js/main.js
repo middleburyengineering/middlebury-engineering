@@ -215,7 +215,7 @@ function mountBridge(mount, model) {
 }
 
 // Live FEA viewer: the club's SimScale results (images/bridge-fea.bin, built from the exported VTU files).
-// Load slider scales the solver's displacement and von Mises stress (linear analysis), hover reads stress,
+// The play button ramps the load, scaling the solver's displacement and von Mises stress (linear analysis); hover reads stress,
 // drag orbits. File layout is documented in the converter: header, i16 positions, i16 displacements,
 // u16 von Mises, u32 triangle indices.
 const feaMount = document.querySelector('[data-fea]');
@@ -229,8 +229,6 @@ if (feaMount) {
 function mountFEA(box, buf) {
   const stage = box.querySelector('.fea-stage');
   const tip = box.querySelector('.fea-tip');
-  const slider = box.querySelector('[data-load]');
-  const sliderOut = box.querySelector('[data-load-out]');
   const playBtn = box.querySelector('[data-play]');
   const modeBtn = box.querySelector('[data-mode]');
   const readout = box.querySelector('.fea-readout');
@@ -319,8 +317,6 @@ function mountFEA(box, buf) {
     geo.attributes.position.needsUpdate = true;
     geo.attributes.color.needsUpdate = true;
     geo.computeBoundingSphere();
-    slider.value = Math.round(load * 100);
-    sliderOut.textContent = `${Math.round(load * 100)}%`;
     readout.textContent = `Peak stress ${(vmMaxMPa * load).toFixed(1)} MPa · max deflection ${(dmax * 1000 * load).toFixed(3)} mm`;
   }
 
@@ -380,7 +376,6 @@ function mountFEA(box, buf) {
     playBtn.classList.add('playing');
   }
   playBtn.addEventListener('click', () => { if (anim) { anim = null; playBtn.classList.remove('playing'); } else play(); });
-  slider.addEventListener('input', () => { anim = null; playBtn.classList.remove('playing'); load = slider.value / 100; applyLoad(); });
   modeBtn.addEventListener('click', () => {
     stressMode = !stressMode;
     modeBtn.textContent = stressMode ? 'Plywood view' : 'Stress view';
