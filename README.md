@@ -53,6 +53,10 @@ Each page has its own `<title>`, meta description, canonical link, Open Graph/Tw
 - **Moving to a custom domain:** find and replace `https://www.middlebury-engineering.com/` with the new address (for example `https://www.middlebury-engineering.com/`) in every file. That updates canonicals, share images, schema, the sitemap, robots.txt and the form's thank-you link. Crawlers only read `robots.txt` at the root of a domain, so it starts working once the site is on its own domain.
 - **Get indexed:** add the site in [Google Search Console](https://search.google.com/search-console) and submit `sitemap.xml`.
 
+## Analytics
+
+Every page loads Google Tag Manager (container `GTM-54C8NNMM`) as the first thing inside `<head>`. Tags such as Google Analytics are set up in the Tag Manager dashboard, not in this code. If you add a new page, copy that snippet from the top of any existing page, and keep it to one copy per page.
+
 ## Hosting and the domain
 
 The site is hosted by GitHub Pages from the `main` branch of `middleburyengineering/middlebury-engineering` (Settings → Pages), at **www.middlebury-engineering.com**. The `CNAME` file in this repo tells GitHub Pages the domain; don't delete it.
